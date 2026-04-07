@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="bindings/3ds2Net10/3ds2Net10.csproj" Id="6fd6276b-e1c2-4e49-902e-282979e3bf90" />
+  <Project Path="bindings/3ds2Net10OldVer/3ds2Net10OldVer.csproj" Id="0b1261d9-7ba6-4190-aae4-d35beecf4503" />
+  <Project Path="bindings/3ds2net9/3ds2net9.csproj" />
+   <Project Path="adyenTestNet10/adyenTestNet10.csproj" Id="c086cd43-2c1b-4fa2-8800-ed1f4623fcfc" />
+  <Project Path="AdyenTestNet9/AdyenTestNet9.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>

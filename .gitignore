@@ -1,0 +1,55 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+artifacts/
+TestResults/
+
+# .NET / Visual Studio
+*.user
+*.rsuser
+*.suo
+*.userprefs
+*.cache
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.VC.VC.opendb
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+_ReSharper*/
+*.[Rr]e[Ss]harper
+
+# NuGet
+packages/
+*.nuget.props
+*.nuget.targets
+
+# IDEs
+.vs/
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local env / secrets
+.env
+.env.*
+secrets.json
+
+# Local AI / tooling state
+.claude/
+.codex/
+opencode.json
+
+# Logs
+*.log

@@ -1,0 +1,38 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net9.0-android</TargetFramework>
+        <SupportedOSPlatformVersion>23</SupportedOSPlatformVersion>
+        <RootNamespace>_3ds2net9</RootNamespace>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <!--
+          Enable trim analyzers for Android class libraries.
+          To learn more, see: https://learn.microsoft.com/dotnet/core/deploying/trimming/prepare-libraries-for-trimming
+        -->
+        <IsTrimmable>true</IsTrimmable>
+        <AndroidClassParseParallelize>false</AndroidClassParseParallelize>
+        <!--
+          NOTE: you can simply add .aar or .jar files in this directory to be included in the project.
+          To learn more, see: https://learn.microsoft.com/dotnet/maui/migration/android-binding-projects
+        -->
+    </PropertyGroup>
+	<ItemGroup>
+		<!-- Only bind vendor artifacts from the checked-in jars folder; recursive project globs pull stale files from obj/bin. -->
+		<AndroidAarLibrary Include="jars\**\*.aar" />
+		<AndroidJavaLibrary Include="jars\**\*.jar" />
+	</ItemGroup>
+	<ItemGroup>
+		<!-- Provide AndroidX / Material dependencies required by the bundled AARs -->
+		<PackageReference Include="Xamarin.AndroidX.AppCompat" Version="1.7.1.3" />
+		<PackageReference Include="Xamarin.AndroidX.Core" Version="1.17.0.2" />
+		<PackageReference Include="Xamarin.Google.Android.Material" Version="1.13.0.2" />
+		<PackageReference Include="Xamarin.AndroidX.Lifecycle.LiveData" Version="2.10.0.2" />
+		<PackageReference Include="Xamarin.AndroidX.Lifecycle.LiveData.Core.Ktx" Version="2.10.0.2" />
+		<PackageReference Include="Xamarin.AndroidX.Fragment.Ktx" Version="1.8.9.2" />
+		<PackageReference Include="Xamarin.AndroidX.Activity.Ktx" Version="1.12.4.1" />
+		<PackageReference Include="Xamarin.AndroidX.Lifecycle.ViewModel.Ktx" Version="2.10.0.2" />
+		<PackageReference Include="Xamarin.AndroidX.SavedState.SavedState.Ktx" Version="1.4.0.2" />
+		<PackageReference Include="Xamarin.AndroidX.Lifecycle.Runtime.Ktx" Version="2.10.0.2" />
+		<PackageReference Include="Xamarin.AndroidX.Lifecycle.Runtime.Ktx.Android" Version="2.10.0.2" />
+	</ItemGroup>
+</Project>

@@ -1,0 +1,39 @@
+﻿<metadata>
+  <!--
+  This sample removes the class: android.support.v4.content.AsyncTaskLoader.LoadTask:
+  <remove-node path="/api/package[@name='android.support.v4.content']/class[@name='AsyncTaskLoader.LoadTask']" />
+  
+  This sample removes the method: android.support.v4.content.CursorLoader.loadInBackground:
+  <remove-node path="/api/package[@name='android.support.v4.content']/class[@name='CursorLoader']/method[@name='loadInBackground']" />
+  -->
+	<remove-node path="/api/package[starts-with(@name, 'atd')]" />
+
+	<!-- The binding is used as a public Adyen smoke-test surface. Vendor *.internal* packages
+	     are implementation details, and keeping them projected to C# forces Android JCW
+	     generation to inspect hundreds of internal Java/Kotlin types that are not needed by
+	     the MAUI test app. On net9 this currently trips a GenerateJavaStubs/JCW tooling crash,
+	     so remove all Adyen internal packages from the managed surface. -->
+	<remove-node path="/api/package[starts-with(@name, 'com.adyen.') and contains(@name, '.internal')]" />
+
+	<!-- Internal wrappers reference okhttp directly; exclude them until the public surface is stable. -->
+	<remove-node path="/api/package[@name='com.adyen.checkout.core.internal.data.api']/class[starts-with(@name, 'OkHttpClient')]" />
+
+	<!-- Java Parcelable.Creator<T> covariance generates invalid C# interface implementations; keep the classes, drop the interface. -->
+	<remove-node path="/api/package/class/implements[@name='android.os.Parcelable.Creator']" />
+
+	<!-- Keep the public component, but drop internal interface contracts that do not project cleanly to C#. -->
+	<remove-node path="/api/package[@name='com.adyen.checkout.adyen3ds2']/class[@name='Adyen3DS2Component']/implements[@name='com.adyen.checkout.components.core.internal.ActionComponent']" />
+	<remove-node path="/api/package[@name='com.adyen.checkout.adyen3ds2']/class[@name='Adyen3DS2Component']/implements[@name='com.adyen.checkout.components.core.internal.IntentHandlingComponent']" />
+	<remove-node path="/api/package[@name='com.adyen.checkout.adyen3ds2']/class[@name='Adyen3DS2Component']/implements[@name='com.adyen.checkout.ui.core.internal.ui.ViewableComponent']" />
+
+	<!-- Kotlin covariance on the builder return type needs the non-generic base object return in C#. -->
+	<attr path="/api/package[@name='com.adyen.checkout.adyen3ds2']/class[@name='Adyen3DS2Configuration.Builder']/method[@name='buildInternal' and count(parameter)=0]" name="managedReturn">Java.Lang.Object</attr>
+
+	<!-- Internal helper/adapters project invalid override/interface signatures; they are not required for the public binding smoke test. -->
+	<remove-node path="/api/package[@name='com.adyen.checkout.ui.core.internal.ui']/class[@name='CountryAdapter']" />
+	<remove-node path="/api/package[@name='com.adyen.checkout.components.core.internal']/class[@name='SavedStateHandleProperty']" />
+	<!-- Internal repository wrappers expose Kotlin-mangled suspend method names that do not project to valid Java-callable wrappers. -->
+	<remove-node path="/api/package[@name='com.adyen.checkout.components.core.internal.data.api']/interface[@name='PublicKeyRepository']" />
+	<remove-node path="/api/package[@name='com.adyen.checkout.components.core.internal.data.api']/class[@name='DefaultPublicKeyRepository']" />
+	<remove-node path="/api/package[@name='com.adyen.checkout.components.core.internal.data.api']/class[@name='DefaultPublicKeyRepository.Companion']" />
+</metadata>
